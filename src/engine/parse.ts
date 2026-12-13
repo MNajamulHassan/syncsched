@@ -3,7 +3,7 @@ import type { Instr, Scenario, SemSpec, Settings } from './engine';
 // Editable form of a scenario: what the Scenarios screen edits and presets are written in.
 export interface ProcDef { name: string; arrival: number; priority: number; text: string }
 export interface ScenarioDef {
-  id: string; name: string; description: string;
+  id: string; name: string; description: string; tags?: string[];
   procs: ProcDef[]; sems: string; settings: Settings;
 }
 

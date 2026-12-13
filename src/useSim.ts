@@ -19,6 +19,14 @@ export function useSim(scenario: Scenario, settings: Settings) {
     return out;
   }), []);
 
+  // Jump to tick t: rewind by dropping snapshots, or step forward until t (or the end).
+  const seek = useCallback((t: number) => setHist(h => {
+    if (t < h.length) return h.slice(0, Math.max(1, t + 1));
+    const out = [...h];
+    while (out.length <= t && !halted(out[out.length - 1])) out.push(step(out[out.length - 1]));
+    return out;
+  }), []);
+
   useEffect(() => {
     if (!playing) return;
     if (halted(cur)) { setPlaying(false); return; }
@@ -26,5 +34,5 @@ export function useSim(scenario: Scenario, settings: Settings) {
     return () => clearTimeout(id);
   }, [playing, cur, speed, forward]);
 
-  return { s: cur, playing, setPlaying, speed, setSpeed, forward, back, reset, toEnd, canBack: hist.length > 1 };
+  return { s: cur, playing, setPlaying, speed, setSpeed, forward, back, reset, toEnd, seek, canBack: hist.length > 1 };
 }

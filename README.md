@@ -24,6 +24,6 @@ What it covers: FCFS, SJF, SRTF, round robin, priority (preemptive and non-preem
 
 ## Demo script (~5 min)
 1. **Compare tab.** Five processes under five algorithms. SRTF has the best waiting time and RR the best response time, but RR needs 13 context switches. Change a burst and everything updates.
-2. **Simulator tab, Bounded buffer preset.** Press Step a few times. Show a process blocking on `empty`/`mutex`, the event log explaining each decision, and the Gantt chart. Use ◂ Back to rewind.
-3. **Scenarios tab, Race condition, then Open in simulator, then Run to end.** `counter = 3`, not 6, and the log shows each lost update in red. Then load **Race fixed with a mutex** to get 6.
-4. **Classical problems tab.** Run the dining philosophers until they deadlock, and point at the wait-for cycle. Switch to *Fixed* and everyone eats. Scroll to priority inversion: High finishes at t = 18 without inheritance and t = 10 with it (the Mars Pathfinder bug).
+2. **Simulator tab, Bounded buffer preset.** Press Step a few times. Show a process blocking on `empty`/`mutex` (its script line turns red), the queues explaining who waits and why, and the event log. Drag across the Gantt chart to scrub back and forth, or use ◂ Back.
+3. **Scenarios tab, Race condition card, Load ▸, then ⏭ (run to end).** `counter = 3`, not 6: the Shared memory card shows "✗ Lost update, expected 6 ≠ actual 3" and the log marks each lost update in red. Then load **Race fixed with a mutex** to get 6.
+4. **Classical problems tab.** Press ⏭: the philosophers deadlock and the wait-for graph shows the red cycle. In *Try a fix* pick *Asymmetric pickup*, then *Apply & replay*, and everyone eats. Switch *Problem* to *Priority inversion* and step: High finishes at t = 18 without inheritance and t = 10 with it (the Mars Pathfinder bug).

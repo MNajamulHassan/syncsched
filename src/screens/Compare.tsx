@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { COLORS, metrics, runToEnd, type Algo, type Scenario } from '../engine/engine';
 import { COMPARE_WORKLOAD } from '../engine/presets';
-import { Segments } from '../components';
+import { HeaderActions, Segments } from '../components';
 
 type Row = { arrival: number; burst: number; priority: number };
 const OPTIONS: { id: Algo; label: string; short: string }[] = [
@@ -45,10 +45,10 @@ export function Compare() {
 
   return (
     <>
-      <div className="toolbar">
-        <span className="muted">The same workload under every selected algorithm. Edit any number and the results update instantly.</span>
-        <button style={{ marginLeft: 'auto' }} onClick={exportCsv} disabled={!results.length}>Export CSV</button>
-      </div>
+      <HeaderActions>
+        <button onClick={exportCsv} disabled={!results.length}>Export CSV</button>
+        <button className="primary" onClick={() => setPicked(OPTIONS.map(o => o.id))} title="Compare every algorithm">▶ Run all</button>
+      </HeaderActions>
       <div className="page" style={{ gridTemplateColumns: '340px minmax(0,1fr)' }}>
         <div className="stack">
           <div className="panel">
@@ -90,8 +90,8 @@ export function Compare() {
         <div className="stack">
           {!results.length ? <div className="panel empty">Pick at least one algorithm.</div> : <>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-              <BarChart title="Average waiting time" results={results.map(r => ({ label: r.short, v: r.m.avgWaiting ?? 0 }))} color="#3ecf8e" />
-              <BarChart title="Average response time" results={results.map(r => ({ label: r.short, v: r.m.avgResponse ?? 0 }))} color="#5b8cff" />
+              <BarChart title="Average waiting time" results={results.map(r => ({ label: r.short, v: r.m.avgWaiting ?? 0 }))} color="#a3e635" />
+              <BarChart title="Average response time" results={results.map(r => ({ label: r.short, v: r.m.avgResponse ?? 0 }))} color="#2dd4bf" />
             </div>
             <div className="panel">
               <h2>Results table</h2>

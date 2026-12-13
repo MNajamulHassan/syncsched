@@ -15,7 +15,7 @@ export const ALGOS: { id: Algo; label: string }[] = [
   { id: 'MLFQ', label: 'Multilevel feedback queue' },
 ];
 export const MLFQ_QUANTA = [2, 4, Infinity];
-export const COLORS = ['#5b8cff', '#3ecf8e', '#f5b941', '#c084fc', '#ff7a59', '#2dd4bf', '#f472b6', '#a3e635'];
+export const COLORS = ['#2dd4bf', '#a3e635', '#fbbf24', '#a78bfa', '#fb923c', '#f472b6', '#60a5fa', '#f87171'];
 const STARVE_LIMIT = 20;
 const AGING_EVERY = 5;
 
