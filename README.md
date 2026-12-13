@@ -1,11 +1,15 @@
 # SyncSched: scheduling and synchronisation simulator
 
 ## Run
+SyncSched is a desktop app (Electron).
 ```bash
 npm install
-npm run dev      # open http://localhost:5173
-npm test         # 14 engine tests
+npx install-electron   # first time only: downloads the Electron binary
+npm run app            # build and open the desktop window
+npm run dist           # package release/SyncSched-1.0.0.AppImage (runs without Node)
+npm test               # 14 engine tests
 ```
+While developing, run `npm run dev` in one terminal and `npm run app:dev` in another for hot reload.
 
 ## Layout
 - `src/engine/engine.ts`: the OS engine, pure TypeScript with no UI. `step(state)` runs one clock tick in six stages:
@@ -13,6 +17,7 @@ npm test         # 14 engine tests
 - `src/engine/parse.ts`: the script language (`CPU n`, `IO n`, `LOAD/STORE x`, `INC/DEC`, `wait(S)/signal(S)`, `TAS L/UNLOCK L`, `loop n … end`).
 - `src/engine/presets.ts`: the preset scenarios.
 - `src/screens/`: the Simulator, Compare, Scenarios and Classical problems screens.
+- `electron/main.cjs`: the desktop window (loads `dist/index.html`).
 - `src/useSim.ts`: keeps every snapshot so ◂ Back can rewind.
 
 What it covers: FCFS, SJF, SRTF, round robin, priority (preemptive and non-preemptive, with aging) and MLFQ. Blocking semaphores and mutexes, TestAndSet spinlocks, priority inheritance. Detectors for lost updates, deadlock (wait-for cycle) and starvation.

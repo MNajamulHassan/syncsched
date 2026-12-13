@@ -1,13 +1,16 @@
 {
   "name": "syncsched",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "app": "vite build && electron .",
+    "app:dev": "VITE_DEV_URL=http://localhost:5173 electron .",
+    "dist": "tsc -b && vite build && electron-builder --linux AppImage"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -18,9 +21,32 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "electron-winstaller": false
+  },
+  "main": "electron/main.cjs",
+  "description": "OS CPU scheduling and synchronisation simulator",
+  "author": "Najam",
+  "build": {
+    "appId": "edu.os.syncsched",
+    "productName": "SyncSched",
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "category": "Education",
+      "target": "AppImage"
+    }
   }
 }
