@@ -1,5 +1,7 @@
 # SyncSched: scheduling and synchronisation simulator
 
+**Try it in the browser:** https://mnajamulhassan.github.io/syncsched/ (redeployed automatically on every push to `main`).
+
 ## Run
 SyncSched is a desktop app (Electron).
 ```bash
